@@ -1,0 +1,14 @@
+:root {
+  /* Background gradient (bottom-left to top-right) */
+  --bg-start: #6b5bb5;
+  --bg-mid: #a99fe0;
+  --bg-end: #8fe3d1;
+
+  /* Soft wave shapes layered over the gradient */
+  --wave-light: rgba(255, 255, 255, 0.16);
+  --wave-dark: rgba(70, 50, 150, 0.28);
+
+  /* Text */
+  --text-primary: #1d2538;
+  --text-muted: #4a5470;
+}

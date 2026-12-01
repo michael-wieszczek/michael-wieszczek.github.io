@@ -1,8 +1,13 @@
+import Background from "./components/Background";
+
 function App() {
   return (
-    <main>
-      <h1>Hello, world!</h1>
-    </main>
+    <>
+      <Background />
+      <main>
+        <h1>Hello, world!</h1>
+      </main>
+    </>
   );
 }
 
