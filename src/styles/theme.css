@@ -11,4 +11,17 @@
   /* Text */
   --text-primary: #1d2538;
   --text-muted: #4a5470;
+
+   /* Bubbles */
+  --icon-color: #1d2538;
+  --bubble-bg: rgba(255, 255, 255, 0.32);
+  --bubble-bg-active: rgba(255, 255, 255, 0.62);
+  --bubble-border: rgba(255, 255, 255, 0.55);
+  --bubble-shadow: 0 8px 24px rgba(40, 30, 100, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --bubble-shadow-active: 0 12px 32px rgba(40, 30, 100, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  /* Hero Image */
+  --placeholder: rgba(255, 255, 255, 0.28);
 }

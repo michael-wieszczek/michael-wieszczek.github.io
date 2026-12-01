@@ -1,11 +1,12 @@
 import Background from "./components/Background";
+import Hero from "./components/Hero";
 
 function App() {
   return (
     <>
       <Background />
       <main>
-        <h1>Hello, world!</h1>
+        <Hero />
       </main>
     </>
   );
