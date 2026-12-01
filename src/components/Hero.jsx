@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Bubble from "./Bubble";
 import { profile, ring, sections } from "../data/sections";
 import "./Hero.css";
+import ContactButton from "./ContactButton";
 
 function getPosition(angleDeg) {
   const rad = (angleDeg * Math.PI) / 180;
@@ -79,6 +80,7 @@ useEffect(() => () => clearTimeout(timer.current), []);
           <p className="hero__tagline">{profile.tagline}</p>
         </div>
       </div>
+      <ContactButton />
     </section>
   );
 }

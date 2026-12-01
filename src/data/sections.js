@@ -10,6 +10,7 @@ import {
 export const profile = {
   name: "Hey! I'm Michael",
   tagline: "Software Engineer",
+  email: "wmichael.web@gmail.com",
   baseImage: null, // later: "/images/hero/base.png"
 };
 

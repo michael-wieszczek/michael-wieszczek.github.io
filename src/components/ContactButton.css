@@ -1,0 +1,40 @@
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.6em 1.3em;
+  border-radius: 0.75em;
+  font-size: calc(var(--stage, 640px) * 0.028);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--icon-color);
+  background: var(--contact-bg);
+  border: 1px solid var(--bubble-border);
+  box-shadow: var(--bubble-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.contact svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.contact:hover {
+  background: var(--contact-bg-hover);
+  box-shadow: var(--bubble-shadow-active);
+}
+
+.contact:focus-visible {
+  outline: 2px solid var(--icon-color);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact {
+    transition: none;
+  }
+}

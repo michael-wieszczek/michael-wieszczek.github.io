@@ -24,4 +24,8 @@
 
   /* Hero Image */
   --placeholder: rgba(255, 255, 255, 0.28);
+
+  /* Contact button */
+  --contact-bg: rgba(255, 255, 255, 0.4);
+  --contact-bg-hover: rgba(255, 255, 255, 0.7);
 }
