@@ -1,0 +1,32 @@
+.sound-toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: max(36px, calc(var(--stage, 640px) * 0.07));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--icon-color);
+  background: var(--contact-bg);
+  border: 1px solid var(--bubble-border);
+  box-shadow: var(--bubble-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.sound-toggle svg {
+  width: 50%;
+  height: 50%;
+}
+
+.sound-toggle:hover {
+  background: var(--contact-bg-hover);
+}
+
+.sound-toggle:focus-visible {
+  outline: 2px solid var(--icon-color);
+  outline-offset: 3px;
+}

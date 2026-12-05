@@ -3,6 +3,8 @@ import Bubble from "./Bubble";
 import { profile, ring, sections } from "../data/sections";
 import "./Hero.css";
 import ContactButton from "./ContactButton";
+import { playSound } from "../utils/sound";
+import SoundToggle from "./SoundToggle";
 
 function getPosition(angleDeg) {
   const rad = (angleDeg * Math.PI) / 180;
@@ -20,6 +22,7 @@ function Hero() {
 
   function activate(id) {
     clearTimeout(timer.current);
+    if (id !== activeId) playSound("hover"); //Only working when moving to new bubble. Might want to change to work if leaving and entering same bubble
     setActiveId(id);
   }
 
@@ -40,6 +43,7 @@ useEffect(() => () => clearTimeout(timer.current), []);
 
   return (
     <section className="hero">
+      <SoundToggle />
       <div className="hero__stage">
         <div className="hero__figure">
           {images.length === 0 && <div className="hero__placeholder" />}
