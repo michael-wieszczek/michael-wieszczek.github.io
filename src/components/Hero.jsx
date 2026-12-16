@@ -15,10 +15,29 @@ function getPosition(angleDeg) {
   };
 }
 
-function Hero() {
+function Hero({ entered }) {
   const [activeId, setActiveId] = useState(null);
   const HOLD_MS = 50;
   const timer = useRef(null);
+  const heroRef = useRef(null);
+  const [revealed, setRevealed] = useState(false);
+
+useEffect(() => {
+  if (!entered) return;
+
+  setRevealed(true);
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (entry.intersectionRatio === 0) setRevealed(false);
+      else if (entry.intersectionRatio >= 0.2) setRevealed(true);
+    },
+    { threshold: [0, 0.2] },
+  );
+
+  observer.observe(heroRef.current);
+  return () => observer.disconnect();
+}, [entered]);
 
   function activate(id) {
     clearTimeout(timer.current);
@@ -42,7 +61,7 @@ useEffect(() => () => clearTimeout(timer.current), []);
   const shownId = images.some((img) => img.id === activeId) ? activeId : "base";
 
   return (
-    <section className="hero">
+    <section ref={heroRef} className={`hero${revealed ? " hero--entered" : ""}`}>
       <SoundToggle />
       <div className="hero__stage">
         <div className="hero__figure">
@@ -59,11 +78,11 @@ useEffect(() => () => clearTimeout(timer.current), []);
 
         <nav className="hero__nav" aria-label="Main sections">
           <ul>
-            {sections.map((section) => (
+            {sections.map((section, i) => (
               <li
                 key={section.id}
                 className="hero__item"
-                style={getPosition(section.angle)}
+                style={{ ...getPosition(section.angle), "--i": i }}
               >
                 <Bubble
                   section={section}
