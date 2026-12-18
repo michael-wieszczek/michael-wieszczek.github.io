@@ -15,6 +15,12 @@
     transform 0.25s ease,
     background 0.25s ease,
     box-shadow 0.25s ease;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 .bubble svg {
@@ -27,6 +33,11 @@
   transform: scale(1.18);
   background: var(--bubble-bg-active);
   box-shadow: var(--bubble-shadow-active);
+}
+
+.bubble.bubble--dragging {
+  cursor: grabbing;
+  transform: scale(1.25);
 }
 
 .bubble:focus-visible {

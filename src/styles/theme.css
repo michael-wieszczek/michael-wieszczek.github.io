@@ -28,4 +28,8 @@
   /* Contact button */
   --contact-bg: rgba(255, 255, 255, 0.4);
   --contact-bg-hover: rgba(255, 255, 255, 0.7);
+
+    /* Intro screen */
+  --intro-tint: rgba(255, 255, 255, 0.12);
+  --intro-blur: 28px;
 }

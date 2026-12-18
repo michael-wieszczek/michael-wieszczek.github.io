@@ -11,3 +11,9 @@ body {
   min-height: 100vh;
   color: var(--text-primary);
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

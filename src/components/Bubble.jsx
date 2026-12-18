@@ -1,21 +1,28 @@
 import { useEffect, useRef } from "react";
 import "./Bubble.css";
 
-// Spring feel: higher stiffness = snappier, lower damping = more wobble
-const STIFFNESS = 170;
-const DAMPING = 11;
+// Spring feel: lower stiffness = slower return, lower damping = more wobble
+const STIFFNESS = 10;
+const DAMPING = 6.5;
 
 const DRAG_THRESHOLD = 5; // px of movement before it counts as a drag
-const MAX_PULL = 3; // furthest it can be pulled, in bubble widths (soft limit)
-const MAX_SPEED = 1800; // px/s cap on fling speed
+const FLICK_BOOST = 1.4; // multiplies release speed so flicks feel punchier
+const MAX_SPEED = 4500; // px/s cap on fling speed
+const VELOCITY_WINDOW_MS = 100; // how far back to measure release speed
+const STALE_MS = 120; // if the pointer paused this long, no fling
 const REST_DIST = 0.3;
 const REST_SPEED = 3;
 
-function softLimit(x, y, max) {
-  const dist = Math.hypot(x, y);
-  if (dist <= max) return [x, y];
-  const k = (max + (dist - max) * 0.25) / dist;
-  return [x * k, y * k];
+function estimateVelocity(samples) {
+  if (samples.length < 2) return { x: 0, y: 0 };
+  const last = samples[samples.length - 1];
+  if (performance.now() - last.t > STALE_MS) return { x: 0, y: 0 };
+
+  const first = samples.find((s) => last.t - s.t <= VELOCITY_WINDOW_MS);
+  const dt = (last.t - first.t) / 1000;
+  if (dt <= 0) return { x: 0, y: 0 };
+
+  return { x: (last.x - first.x) / dt, y: (last.y - first.y) / dt };
 }
 
 function Bubble({ section, isActive, onActivate, onDeactivate }) {
@@ -79,9 +86,7 @@ function Bubble({ section, isActive, onActivate, onDeactivate }) {
       offsetY: e.clientY - pos.current.y,
       downX: e.clientX,
       downY: e.clientY,
-      lastX: pos.current.x,
-      lastY: pos.current.y,
-      lastT: performance.now(),
+      samples: [],
     };
     ref.current.setPointerCapture(e.pointerId);
     ref.current.classList.add("bubble--moving");
@@ -98,18 +103,12 @@ function Bubble({ section, isActive, onActivate, onDeactivate }) {
       ref.current.classList.add("bubble--dragging");
     }
 
-    const max = ref.current.offsetWidth * MAX_PULL;
-    const [x, y] = softLimit(e.clientX - d.offsetX, e.clientY - d.offsetY, max);
+    const x = e.clientX - d.offsetX;
+    const y = e.clientY - d.offsetY;
 
     const now = performance.now();
-    const dt = (now - d.lastT) / 1000;
-    if (dt > 0) {
-      vel.current.x = 0.6 * vel.current.x + 0.4 * ((x - d.lastX) / dt);
-      vel.current.y = 0.6 * vel.current.y + 0.4 * ((y - d.lastY) / dt);
-    }
-    d.lastX = x;
-    d.lastY = y;
-    d.lastT = now;
+    d.samples.push({ x, y, t: now });
+    while (d.samples.length > 1 && now - d.samples[0].t > 200) d.samples.shift();
 
     pos.current = { x, y };
     render();
@@ -122,18 +121,27 @@ function Bubble({ section, isActive, onActivate, onDeactivate }) {
     ref.current.classList.remove("bubble--dragging");
 
     if (!moved.current) {
-      ref.current.classList.remove("bubble--moving");
+      const away = Math.hypot(pos.current.x, pos.current.y) > 0.5;
+      if (away) {
+        vel.current = { x: 0, y: 0 };
+        startSpring(); // resume the return trip
+      } else {
+        ref.current.classList.remove("bubble--moving");
+      }
       return;
     }
 
-    // If the pointer paused before release, don't fling
-    if (performance.now() - d.lastT > 80) vel.current = { x: 0, y: 0 };
+    const v = estimateVelocity(d.samples);
+    let vx = v.x * FLICK_BOOST;
+    let vy = v.y * FLICK_BOOST;
 
-    const speed = Math.hypot(vel.current.x, vel.current.y);
+    const speed = Math.hypot(vx, vy);
     if (speed > MAX_SPEED) {
-      vel.current.x *= MAX_SPEED / speed;
-      vel.current.y *= MAX_SPEED / speed;
+      vx *= MAX_SPEED / speed;
+      vy *= MAX_SPEED / speed;
     }
+
+    vel.current = { x: vx, y: vy };
     startSpring();
   }
 

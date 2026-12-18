@@ -8,6 +8,8 @@
   justify-content: center;
   gap: 0; /* Might want a gap in the future if changing Font/header design */
   padding: 24px;
+  overflow-x: clip;
+  overflow-y: clip;
 }
 
 .hero__stage {
@@ -170,4 +172,9 @@
   .hero--entered .sound-toggle {
     animation: none;
   }
+}
+
+/* Lift a dragged or returning bubble above its neighbors */
+.hero__item:has(.bubble--moving) {
+  z-index: 10;
 }
