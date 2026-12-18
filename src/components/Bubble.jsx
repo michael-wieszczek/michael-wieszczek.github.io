@@ -153,25 +153,27 @@ function Bubble({ section, isActive, onActivate, onDeactivate }) {
   }
 
   return (
-    <a
-      ref={ref}
-      className={`bubble${isActive ? " bubble--active" : ""}`}
-      href={section.href}
-      aria-label={section.title}
-      draggable="false"
-      onDragStart={(e) => e.preventDefault()}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      onPointerCancel={handlePointerUp}
-      onClick={handleClick}
-      onMouseEnter={() => onActivate(section.id)}
-      onMouseLeave={onDeactivate}
-      onFocus={() => onActivate(section.id)}
-      onBlur={onDeactivate}
-    >
-      <Icon aria-hidden="true" strokeWidth={1.75} />
-    </a>
+    <span className="bubble-float">
+      <a
+        ref={ref}
+        className={`bubble${isActive ? " bubble--active" : ""}`}
+        href={section.href}
+        aria-label={section.title}
+        draggable="false"
+        onDragStart={(e) => e.preventDefault()}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        onClick={handleClick}
+        onMouseEnter={() => onActivate(section.id)}
+        onMouseLeave={onDeactivate}
+        onFocus={() => onActivate(section.id)}
+        onBlur={onDeactivate}
+      >
+        <Icon aria-hidden="true" strokeWidth={1.75} />
+      </a>
+    </span>
   );
 }
 

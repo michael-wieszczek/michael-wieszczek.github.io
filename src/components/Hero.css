@@ -178,3 +178,52 @@
 .hero__item:has(.bubble--moving) {
   z-index: 10;
 }
+
+/* Idle float: its own layer, so it never fights dragging or hover scaling */
+.bubble-float {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero--entered .bubble-float {
+  animation: bubble-float 6s ease-in-out infinite alternate;
+  animation-duration: calc(10s + var(--i) * 0.8s); /* Adjust values here for more or less bubble movement (Higher number less movement) */
+  animation-delay: calc(1s + var(--i) * 0.12s);
+}
+
+.hero--entered .hero__item:nth-child(even) .bubble-float {
+  animation-direction: alternate-reverse;
+}
+
+/* Hold still while grabbed, returning, or hovered */
+.hero__item:has(.bubble--moving) .bubble-float,
+.bubble-float:hover {
+  animation-play-state: paused;
+}
+
+@keyframes bubble-float {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+  25% {
+    translate: 5% -7%;
+    scale: 1.02;
+  }
+  50% {
+    translate: -2% -11%;
+    scale: 1;
+  }
+  75% {
+    translate: -6% -4%;
+    scale: 1.025;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--entered .bubble-float {
+    animation: none;
+  }
+}
