@@ -6,6 +6,8 @@ import App from './App.jsx'
 import { initSound, registerSound } from "./utils/sound";
 
 registerSound("hover", "/sounds/hover.mp3");
+registerSound("pop", "/sounds/pop.mp3");
+registerSound("whoosh", "/sounds/whoosh.mp3");
 initSound();
 
 createRoot(document.getElementById('root')).render(

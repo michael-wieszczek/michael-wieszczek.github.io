@@ -2,23 +2,33 @@ import { useEffect, useRef, useState } from "react";
 import Background from "./components/Background";
 import Hero from "./components/Hero";
 import Intro from "./components/Intro";
+import SectionPage from "./components/SectionPage";
+import { useHashRoute } from "./hooks/useHashRoute";
+import { profile, sections } from "./data/sections";
 
 const LEAVE_MS = 700;
 
-// avoids playing intro if navigating directly to subpage from link
-function hasDeepLink() { 
-  return window.location.hash.length > 1;
-}
-
 function App() {
-  const [entered, setEntered] = useState(hasDeepLink);
-  const [introGone, setIntroGone] = useState(hasDeepLink);
+  const route = useHashRoute();
+  const page = sections.find((s) => s.id === route);
+
+  // Direct links to a page skip the intro
+  const [entered, setEntered] = useState(Boolean(page));
+  const [introGone, setIntroGone] = useState(Boolean(page));
   const mainRef = useRef(null);
 
   useEffect(() => {
     mainRef.current.inert = !entered;
     document.body.style.overflow = entered ? "" : "hidden";
   }, [entered]);
+
+  // New "page": jump to the top and update the tab title
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.title = page
+      ? `${page.title} | ${profile.name}`
+      : `${profile.name} | Portfolio`;
+  }, [page]);
 
   function enter() {
     if (entered) return;
@@ -30,7 +40,11 @@ function App() {
     <>
       <Background />
       <main ref={mainRef}>
-        <Hero entered={entered} />
+        {page ? (
+          <SectionPage key={page.id} section={page} />
+        ) : (
+          <Hero entered={entered} />
+        )}
       </main>
       {!introGone && <Intro leaving={entered} onEnter={enter} />}
     </>

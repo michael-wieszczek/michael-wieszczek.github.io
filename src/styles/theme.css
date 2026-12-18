@@ -32,4 +32,7 @@
     /* Intro screen */
   --intro-tint: rgba(255, 255, 255, 0.12);
   --intro-blur: 28px;
+
+    /* Subpage content card */
+  --panel-bg: rgba(255, 255, 255, 0.3);
 }

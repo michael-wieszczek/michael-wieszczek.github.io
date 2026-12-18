@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import "./Bubble.css";
+import { playSound } from "../utils/sound";
 
 // Spring feel: lower stiffness = slower return, lower damping = more wobble
 const STIFFNESS = 10;
@@ -149,6 +150,9 @@ function Bubble({ section, isActive, onActivate, onDeactivate }) {
     if (moved.current) {
       e.preventDefault(); // it was a drag, not a click
       moved.current = false;
+      playSound("whoosh");
+    } else {
+      playSound("pop");
     }
   }
 

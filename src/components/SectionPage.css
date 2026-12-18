@@ -1,0 +1,105 @@
+.page {
+  min-height: 100vh;
+  padding: clamp(88px, 14vh, 128px) 20px 64px;
+}
+
+/* Back bubble: fixed so it stays reachable while scrolling */
+.page__back {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left));
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--icon-color);
+  background: var(--bubble-bg);
+  border: 1px solid var(--bubble-border);
+  box-shadow: var(--bubble-shadow);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+  animation: back-in 0.5s ease 0.25s backwards;
+}
+
+.page__back svg {
+  width: 46%;
+  height: 46%;
+  transition: transform 0.25s ease;
+}
+
+.page__back:hover {
+  background: var(--bubble-bg-active);
+  box-shadow: var(--bubble-shadow-active);
+}
+
+.page__back:hover svg {
+  transform: translateX(-3px);
+}
+
+.page__back:focus-visible {
+  outline: 2px solid var(--icon-color);
+  outline-offset: 3px;
+}
+
+/* Content panel */
+.page__panel {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px);
+  border-radius: 24px;
+  color: var(--text-primary);
+  background: var(--panel-bg);
+  border: 1px solid var(--bubble-border);
+  box-shadow: var(--bubble-shadow);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  animation: panel-in 0.55s ease backwards;
+}
+
+.page__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.02em;
+  outline: none;
+}
+
+.page__panel h2 {
+  margin-top: 1.8em;
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+}
+
+.page__panel p {
+  margin-top: 1em;
+  line-height: 1.7;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes back-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page__back,
+  .page__panel {
+    animation: none;
+  }
+}
