@@ -222,6 +222,64 @@
   }
 }
 
+/* No hover, drag or clicking while the roulette runs */
+.hero--spinning .bubble {
+  pointer-events: none;
+}
+
+/* Combo marker */
+.combo {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 1em;
+  border-radius: 999px;
+  font-size: max(14px, calc(var(--stage) * 0.026));
+  font-weight: 700;
+  color: var(--icon-color);
+  background: var(--contact-bg);
+  border: 1px solid var(--bubble-border);
+  box-shadow: var(--bubble-shadow);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: combo-in 0.35s ease backwards;
+}
+
+.combo svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.combo__count {
+  display: inline-block;
+  animation: combo-bump 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes combo-in {
+  from {
+    opacity: 0;
+    translate: -50% -10px;
+  }
+}
+
+@keyframes combo-bump {
+  from {
+    scale: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combo,
+  .combo__count {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero--entered .bubble-float {
     animation: none;

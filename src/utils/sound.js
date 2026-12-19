@@ -49,20 +49,22 @@ export function initSound() {
   );
 }
 
-export function playSound(name) {
+export function playSound(name, { rate, volume = 1, throttle = true } = {}) {
   if (!enabled || !ctx || ctx.state !== "running") return;
   const buffer = buffers.get(name);
   if (!buffer) return;
 
-  const now = performance.now();
-  if (now - lastPlayed < MIN_GAP_MS) return;
-  lastPlayed = now;
+  if (throttle) {
+    const now = performance.now();
+    if (now - lastPlayed < MIN_GAP_MS) return;
+    lastPlayed = now;
+  }
 
   const source = ctx.createBufferSource();
   const gain = ctx.createGain();
   source.buffer = buffer;
-  source.playbackRate.value = 0.95 + Math.random() * 0.1; //Using this to modify pitch of sound to avoid monotone
-  gain.gain.value = VOLUME;
+  source.playbackRate.value = rate ?? 0.95 + Math.random() * 0.1;
+  gain.gain.value = VOLUME * volume;
   source.connect(gain).connect(ctx.destination);
   source.start();
 }

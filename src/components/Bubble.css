@@ -45,6 +45,17 @@
   outline-offset: 4px;
 }
 
+/* Pulse on the roulette winner (two pulses, matching the 900ms dwell) */
+.bubble--winner {
+  animation: winner-bump 0.45s ease-in-out 2;
+}
+
+@keyframes winner-bump {
+  50% {
+    scale: 1.22;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bubble {
     transition: none;

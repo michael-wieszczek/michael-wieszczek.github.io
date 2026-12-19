@@ -26,7 +26,7 @@ function estimateVelocity(samples) {
   return { x: (last.x - first.x) / dt, y: (last.y - first.y) / dt };
 }
 
-function Bubble({ section, isActive, onActivate, onDeactivate }) {
+function Bubble({ section, isActive, isWinner, onActivate, onDeactivate, onSelect }) {
   const Icon = section.icon;
   const ref = useRef(null);
   const pos = useRef({ x: 0, y: 0 });
@@ -153,6 +153,7 @@ function Bubble({ section, isActive, onActivate, onDeactivate }) {
       playSound("whoosh");
     } else {
       playSound("pop");
+      if (onSelect?.(section)) e.preventDefault();
     }
   }
 
@@ -160,7 +161,7 @@ function Bubble({ section, isActive, onActivate, onDeactivate }) {
     <span className="bubble-float">
       <a
         ref={ref}
-        className={`bubble${isActive ? " bubble--active" : ""}`}
+        className={`bubble${isActive ? " bubble--active" : ""}${isWinner ? " bubble--winner" : ""}`}
         href={section.href}
         aria-label={section.title}
         draggable="false"
