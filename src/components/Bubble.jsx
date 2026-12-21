@@ -143,6 +143,8 @@ function Bubble({ section, isActive, isWinner, onActivate, onDeactivate, onSelec
       return;
     }
 
+    playSound("whoosh"); // Should play on mobile and browser here
+
     const v = estimateVelocity(d.samples);
     let vx = v.x * FLICK_BOOST;
     let vy = v.y * FLICK_BOOST;
@@ -164,7 +166,6 @@ function Bubble({ section, isActive, isWinner, onActivate, onDeactivate, onSelec
     if (moved.current) {
       e.preventDefault(); // it was a drag, not a click
       moved.current = false;
-      playSound("whoosh"); // WHOOSH: restored
       return;
     }
 

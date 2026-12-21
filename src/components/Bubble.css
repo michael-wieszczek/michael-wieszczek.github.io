@@ -29,11 +29,25 @@
   height: 42%;
 }
 
-.bubble:hover,
 .bubble--active {
   transform: scale(1.18);
+}
+
+.bubble--active::before {
   background: var(--bubble-bg-active);
   box-shadow: var(--bubble-shadow-active);
+}
+
+/* Real hover: only on devices that can hover, and never during the roulette */
+@media (hover: hover) {
+  :where(.hero:not(.hero--spinning)) .bubble:hover {
+    transform: scale(1.18);
+  }
+
+  :where(.hero:not(.hero--spinning)) .bubble:hover::before {
+    background: var(--bubble-bg-active);
+    box-shadow: var(--bubble-shadow-active);
+  }
 }
 
 .bubble.bubble--dragging {
