@@ -39,18 +39,27 @@ function unlock() {
     if (!AudioContextClass) return;
     ctx = new AudioContextClass();
     loadAll();
+    try {
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+    } catch {
+      // not supported, ignore
+    }
   }
-  if (ctx.state === "suspended") ctx.resume();
+  if (ctx.state !== "running") ctx.resume();
 }
 
 export function initSound() {
-  ["pointerdown", "keydown", "touchstart"].forEach((evt) =>
-    window.addEventListener(evt, unlock, { once: true, passive: true }),
+  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach((evt) =>
+    window.addEventListener(evt, unlock, { passive: true }),
   );
 }
 
 export function playSound(name, { rate, volume = 1, throttle = true } = {}) {
-  if (!enabled || !ctx || ctx.state !== "running") return;
+  if (!enabled || !ctx) return;
+  if (ctx.state !== "running") {
+    ctx.resume();
+    return;
+  }
   const buffer = buffers.get(name);
   if (!buffer) return;
 

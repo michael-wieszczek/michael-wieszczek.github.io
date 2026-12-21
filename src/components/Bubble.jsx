@@ -35,6 +35,15 @@ function Bubble({ section, isActive, isWinner, onActivate, onDeactivate, onSelec
   const raf = useRef(0);
   const moved = useRef(false);
 
+  // TOUCH: tap once to highlight, tap again to go
+  const activeRef = useRef(false);
+  const wasActive = useRef(false);
+  const lastType = useRef("mouse");
+
+  useEffect(() => {
+    activeRef.current = isActive;
+  }, [isActive]);
+
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   function render() {
@@ -78,6 +87,8 @@ function Bubble({ section, isActive, isWinner, onActivate, onDeactivate, onSelec
 
   function handlePointerDown(e) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    lastType.current = e.pointerType; // TOUCH
+    wasActive.current = activeRef.current; // TOUCH
     cancelAnimationFrame(raf.current); // grab it even mid-bounce
     moved.current = false;
     vel.current = { x: 0, y: 0 };
@@ -147,14 +158,25 @@ function Bubble({ section, isActive, isWinner, onActivate, onDeactivate, onSelec
   }
 
   function handleClick(e) {
+    const touched = lastType.current !== "mouse"; // TOUCH
+    lastType.current = "mouse"; // so a later keyboard Enter isn't mistaken for a tap
+
     if (moved.current) {
       e.preventDefault(); // it was a drag, not a click
       moved.current = false;
-      playSound("whoosh");
-    } else {
-      playSound("pop");
-      if (onSelect?.(section)) e.preventDefault();
+      playSound("whoosh"); // WHOOSH: restored
+      return;
     }
+
+    // TOUCH: the first tap only highlights, the second tap goes through
+    if (touched && !wasActive.current) {
+      e.preventDefault();
+      onActivate(section.id);
+      return;
+    }
+
+    playSound("pop");
+    if (onSelect?.(section)) e.preventDefault();
   }
 
   return (
@@ -166,6 +188,7 @@ function Bubble({ section, isActive, isWinner, onActivate, onDeactivate, onSelec
         aria-label={section.title}
         draggable="false"
         onDragStart={(e) => e.preventDefault()}
+        onContextMenu={(e) => e.preventDefault()}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}

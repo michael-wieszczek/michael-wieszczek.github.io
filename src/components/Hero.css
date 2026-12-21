@@ -2,6 +2,7 @@
   --stage: min(92vw, 72vh, 640px);
 
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;

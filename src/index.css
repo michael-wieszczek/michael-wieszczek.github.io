@@ -17,3 +17,17 @@ body {
     scroll-behavior: smooth;
   }
 }
+
+/* The hero is one fixed screen; subpages scroll normally */
+html.lock-scroll,
+html.lock-scroll body {
+  overflow: hidden;
+  overscroll-behavior: none;
+  height: 100%;
+}
+
+html.lock-scroll body {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+}

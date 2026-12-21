@@ -30,6 +30,12 @@ function App() {
       : `${profile.name} | Portfolio`;
   }, [page]);
 
+  // Lock scrolling on the hero; subpages scroll normally
+  useEffect(() => {
+    document.documentElement.classList.toggle("lock-scroll", !page);
+    return () => document.documentElement.classList.remove("lock-scroll");
+  }, [page]);
+
   function enter() {
     if (entered) return;
     setEntered(true);

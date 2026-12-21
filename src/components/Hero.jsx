@@ -70,7 +70,20 @@ useEffect(() => {
     return roulette.start();
   }
 
-useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // Touch: tapping anywhere that isn't a bubble clears the highlight
+  useEffect(() => {
+    function onPointerDown(e) {
+      if (e.pointerType === "mouse") return;
+      if (e.target.closest(".bubble")) return;
+      if (roulette.busy) return;
+      clearTimeout(timer.current);
+      setActiveId(null);
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [roulette.busy]);
 
   const currentId = roulette.litId ?? activeId;
   const active = sections.find((s) => s.id === currentId);
